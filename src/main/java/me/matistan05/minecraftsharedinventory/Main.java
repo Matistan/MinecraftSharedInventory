@@ -15,12 +15,13 @@ public final class Main extends JavaPlugin {
         getCommand("sharedinventory").setTabCompleter(new SharedInventoryCompleter(this));
         new EventListeners(this);
         new Metrics(this, 21883);
-        System.out.println("*********************************************************\n" +
+        JavaPlugin.getPlugin(this.getClass()).getLogger().info(
+                "\n\n*********************************************************\n" +
                 "Thank you for using this plugin! <3\n" +
                 "Author: Matistan\n" +
                 "If you enjoy this plugin, please rate it on spigotmc.org:\n" +
                 "https://www.spigotmc.org/resources/shared-inventory.109491/\n" +
-                "*********************************************************");
+                "*********************************************************\n");
     }
 
     @Override
