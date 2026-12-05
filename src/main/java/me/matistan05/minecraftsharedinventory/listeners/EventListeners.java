@@ -4,6 +4,7 @@ import me.matistan05.minecraftsharedinventory.Main;
 import me.matistan05.minecraftsharedinventory.classes.SharedInventoryGame;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
@@ -54,6 +55,7 @@ public class EventListeners implements Listener {
     // If item is dropped from open inventory, it is then cancelled by InventoryClickEvent
     @EventHandler
     public void onDropItem(PlayerDropItemEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerDropItemEvent");
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -67,6 +69,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onPickupItem(EntityPickupItemEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("EntityPickupItemEvent");
         if (!(e.getEntity() instanceof Player)) return;
         Player player = (Player) e.getEntity();
@@ -82,6 +85,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onBucketEmpty(PlayerBucketEmptyEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerBucketEmptyEvent");
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -95,6 +99,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onBucketFill(PlayerBucketFillEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerBucketFillEvent");
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -108,6 +113,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onBlockPlace(BlockPlaceEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("BlockPlaceEvent");
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -121,6 +127,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("InventoryClickEvent");
         if (!(e.getWhoClicked() instanceof Player)) return;
         Player player = (Player) e.getWhoClicked();
@@ -136,6 +143,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onInventoryDrag(InventoryDragEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("InventoryDragEvent");
         if (!(e.getWhoClicked() instanceof Player)) return;
         Player player = (Player) e.getWhoClicked();
@@ -178,6 +186,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onSwapItem(PlayerSwapHandItemsEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerSwapHandItemsEvent");
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -191,6 +200,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onItemDamage(PlayerItemDamageEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerItemDamageEvent");
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -204,6 +214,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onItemConsume(PlayerItemConsumeEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerItemConsumeEvent");
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -217,6 +228,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onProjectileLaunch(ProjectileLaunchEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("ProjectileLaunchEvent");
         if (!(e.getEntity().getShooter() instanceof Player)) return;
         Player player = (Player) e.getEntity().getShooter();
@@ -232,6 +244,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onArrowPickup(PlayerPickupArrowEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerPickupArrowEvent");
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -245,6 +258,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onDispenseArmor(BlockDispenseArmorEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("BlockDispenseArmorEvent");//
         if (!(e.getTargetEntity() instanceof Player)) return;
         Player player = (Player) e.getTargetEntity();
@@ -260,6 +274,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onArmorStandManipulate(PlayerArmorStandManipulateEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerArmorStandManipulateEvent");//
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -273,6 +288,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onLeadUse(PlayerLeashEntityEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerLeashEntityEvent");//
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -286,6 +302,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onEntityShear(PlayerShearEntityEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerShearEntityEvent");//
         SharedInventoryGame game = getGameFromPlayer(e.getPlayer().getName());
         if (game == null) return;
@@ -299,6 +316,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onVehicleCreate(VehicleCreateEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("VehicleCreateEvent");
         for (SharedInventoryGame game : games.values()) {
             if (!game.inProgress()) continue;
@@ -310,6 +328,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onCauldronLevelChange(CauldronLevelChangeEvent e) {
+        if (e.isCancelled()) return;
         Bukkit.broadcastMessage("CauldronLevelChangeEvent");
         for (SharedInventoryGame game : games.values()) {
             if (!game.inProgress()) continue;
@@ -321,6 +340,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onLodeStoneClick(PlayerInteractEvent e) { // todo: good
+        if (e.useInteractedBlock() == Event.Result.DENY) return;
         if (!e.getAction().equals(Action.RIGHT_CLICK_BLOCK)) return;
         if (e.getClickedBlock() == null) return;
         if (!e.getClickedBlock().getType().name().contains("LODESTONE")) return;
@@ -330,6 +350,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onItemFramePlace(HangingPlaceEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("HangingPlaceEvent");
         for (SharedInventoryGame game : games.values()) {
             if (!game.inProgress()) continue;
@@ -341,6 +362,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onPlayerCommand(PlayerCommandPreprocessEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("PlayerCommandPreprocessEvent");
         String command = e.getMessage().split(" ")[0].substring(1);
         if (commandEqual(command, "give") ||
@@ -360,6 +382,7 @@ public class EventListeners implements Listener {
 
     @EventHandler
     public void onConsoleCommand(ServerCommandEvent e) {
+        if (e.isCancelled()) return;
 //        Bukkit.broadcastMessage("ServerCommandEvent");
         String command = e.getCommand().split(" ")[0];
         if (commandEqual(command, "give") ||
